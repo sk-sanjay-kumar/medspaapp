@@ -103,6 +103,12 @@ android {
     }
 
     signingConfigs {
+        debugConfig {
+            storeFile file("${rootDir}/debug.keystore")
+            storePassword "android"
+            keyAlias "androiddebugkey"
+            keyPassword "android"
+        }
         release {
             storeFile file("../../release.keystore")
             storePassword "password"
@@ -119,7 +125,8 @@ android {
 
     buildTypes {
         debug {
-	        applicationIdSuffix ".debug"
+            applicationIdSuffix ".debug"
+            signingConfig signingConfigs.debugConfig
         }
         release {
             minifyEnabled true
@@ -139,13 +146,12 @@ android {
         }
     }
 
-    flavorDimensions = ["webview"]
-
-    productFlavors {
-        normal {
-            dimension "webview"
+    sourceSets {
+        main {
+            java.srcDirs += 'src/normal/java'
         }
     }
+
     namespace 'co.median.android'
     testNamespace '${applicationId}.test'
     buildFeatures {
